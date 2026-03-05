@@ -1,0 +1,12 @@
+[Unit]
+Description=CachyOS LAVD Scheduler
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/scx_lavd --autopower
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

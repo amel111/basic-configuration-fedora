@@ -1,0 +1,11 @@
+[Unit]
+Description=Force AMD GPU High DPM
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo manual > /sys/class/drm/card1/device/power_dpm_force_performance_level && echo 2 > /sys/class/drm/card1/device/pp_dpm_sclk'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
